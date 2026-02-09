@@ -1,0 +1,19 @@
+name: psl-dns-minrepro
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  run-repro:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: python3 -m pip install psl-dns
+      - name: Run repro
+        run: |
+          python3 psl_dns_minrepro.py --resolver 8.8.8.8 --timeout 0.5 --guard 2.0 --count 1000 --suffix test
