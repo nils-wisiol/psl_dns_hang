@@ -36,7 +36,7 @@ def guarded_psl_lookup(psl: psl_dns.PSL, domain: str, timeout_s: float):
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--resolver", default="8.8.8.8")
+    parser.add_argument("--resolver", default="127.0.0.1")
     parser.add_argument("--timeout", type=float, default=0.5)
     parser.add_argument("--guard", type=float, default=1.0)
     parser.add_argument("--count", type=int, default=1000)

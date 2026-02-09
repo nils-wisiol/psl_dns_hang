@@ -1,0 +1,64 @@
+version: '2.3'
+
+services:
+  ns:
+    build: ns
+    image: desec-ns:local
+    init: true
+    cap_add:
+      - NET_ADMIN
+    ports:
+      - "53:53"
+      - "53:53/udp"
+    environment:
+      DESEC_NS_APIKEY: insecure
+      DESEC_NS_NAME: ns1.example.test
+      DESEC_NS_CARBONSERVER:
+      DESEC_NS_CARBONOURNAME:
+      DESEC_NS_SIGNALING_DOMAIN_ZONE_PRIVATE_KEY_B64:
+      DESEC_NS_SIGNALING_DOMAIN_SOA_MNAME: ns1.example.test
+      DESEC_NS_SIGNALING_DOMAIN_SOA_RNAME: hostmaster.example.test
+      DESEC_NS_COOKIES_SECRET: insecure
+    networks:
+      nsfront:
+        ipv4_address: 10.16.0.3
+      nsmiddle:
+        ipv4_address: 10.16.2.2
+      nsrearreplication:
+        ipv4_address: 10.16.3.3
+      nsreardoq:
+        ipv4_address: 10.16.5.2
+    sysctls:
+      net.ipv4.icmp_echo_ignore_broadcasts: 0
+    volumes:
+      - ns:/var/lib/powerdns
+    restart: unless-stopped
+
+volumes:
+  ns:
+
+networks:
+  nsfront:
+    driver: bridge
+    ipam:
+      driver: default
+      config:
+        - subnet: 10.16.0.0/24
+  nsmiddle:
+    driver: bridge
+    ipam:
+      driver: default
+      config:
+        - subnet: 10.16.2.0/24
+  nsrearreplication:
+    driver: bridge
+    ipam:
+      driver: default
+      config:
+        - subnet: 10.16.3.0/24
+  nsreardoq:
+    driver: bridge
+    ipam:
+      driver: default
+      config:
+        - subnet: 10.16.5.0/24
